@@ -1,0 +1,58 @@
+% Gambar TikZ bab02_fig-keluarga-bernoulli-02 — diekstrak otomatis dari bab02.qmd
+% Kompilasi: pdflatex bab02_fig-keluarga-bernoulli-02.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  pokok/.style={rounded corners=2pt, draw=seritoska, line width=1pt,
+                fill=seritoska!8, align=center, text width=28mm,
+                minimum height=16mm},
+  hasil/.style={rounded corners=2pt, line width=0.9pt, align=left,
+                text width=31mm, minimum height=13mm},
+  tanya/.style={font=\footnotesize\itshape, align=center, text width=46mm,
+                inner sep=2pt, text=seritoska,
+                execute at begin node={\hyphenpenalty=10000}},
+  garis/.style={-{Stealth[length=2mm]}, seriabu, line width=0.8pt}]
+\node[pokok, execute at begin node={\hyphenpenalty=10000}] (B) at (0, 0)
+  {\textbf{Proses Bernoulli}\\[1pt] setiap percobaan hanya terjadi (1)
+   atau tidak (0), peluang $\theta$};
+\node[hasil, draw=seritoska] (Bin) at (9.2, 2.5)
+  {\textbf{Binomial}$(n, \theta)$\\ $y = 0, 1, \dots, n$\\ \texttt{dbinom()}};
+\node[hasil, draw=serisawo] (Poi) at (9.2, 0)
+  {\textbf{Poisson}$(\lambda)$, $\lambda = n\theta$\\ $y = 0, 1, 2, \dots$\\
+   \texttt{dpois()}};
+\node[hasil, draw=seribata] (Geo) at (9.2, -2.5)
+  {\textbf{Geometrik}$(\theta)$\\ $y = 0, 1, 2, \dots$\\ \texttt{dgeom()}};
+\draw[garis] (B.east) -- ++(0.35, 0) |- (Bin.west)
+  node[tanya, above, pos=0.75] {Berapa kejadian dalam $n$ percobaan?
+  Banyaknya percobaan dibatasi.};
+\draw[garis] (B.east) -- (Poi.west)
+  node[tanya, above, pos=0.55] {Berapa kejadian per satuan waktu atau
+  wilayah? Kesempatan tidak dibatasi: banyak sekali, masing-masing
+  berpeluang kecil.};
+\draw[garis] (B.east) -- ++(0.35, 0) |- (Geo.west)
+  node[tanya, above, pos=0.75] {Berapa kegagalan sebelum sukses pertama?
+  Penghitungan berhenti di sukses pertama.};
+\end{tikzpicture}
+\end{document}

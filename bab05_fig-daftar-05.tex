@@ -1,0 +1,41 @@
+% Gambar TikZ bab05_fig-daftar-05 — diekstrak otomatis dari bab05.qmd
+% Kompilasi: pdflatex bab05_fig-daftar-05.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  baris/.style={draw=#1, fill=#1!12, line width=0.9pt, rounded corners=2pt,
+                align=left, text width=4.6cm, minimum height=0.95cm},
+  sisi/.style={font=\footnotesize, text=seriabu, align=left, text width=4.2cm}]
+  \node[baris=seribata] (atas) {Puncak daftar:\\ kecamatan kecil};
+  \node[baris=seriabu, below=0.45cm of atas] (tengah) {Tengah daftar:\\ kecamatan besar};
+  \node[baris=serisawo, below=0.45cm of tengah] (bawah) {Dasar daftar:\\ kecamatan kecil lain};
+  \node[sisi, right=0.4cm of atas] {Penduduk beberapa ribu jiwa, hanya satu kasus};
+  \node[sisi, right=0.4cm of tengah] {Kasus jauh lebih banyak,\\ laju tampak biasa saja};
+  \node[sisi, right=0.4cm of bawah] {Penduduk beberapa ribu jiwa, tanpa satu kasus pun};
+  \draw[-{Stealth[length=2.2mm]}, line width=0.9pt, seriabu]
+    ([xshift=-0.5cm]atas.north west) -- ([xshift=-0.5cm]bawah.south west)
+    node[midway, left, rotate=90, anchor=south, font=\scriptsize] {laju mentah menurun};
+  \node[font=\scriptsize, text=seriabu, anchor=north west] at ($(bawah.south west)+(0,-0.15)$) {Cerita rekaan};
+\end{tikzpicture}
+\end{document}

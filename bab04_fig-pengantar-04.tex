@@ -1,0 +1,44 @@
+% Gambar TikZ bab04_fig-pengantar-04 — diekstrak otomatis dari bab04.qmd
+% Kompilasi: pdflatex bab04_fig-pengantar-04.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  kotak/.style={draw=#1, fill=#1!12, line width=0.9pt, rounded corners=2pt,
+                align=center, text width=4.9cm, minimum height=1.1cm},
+  panah/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, seriabu}]
+  \node[kotak=seriabu, text width=8.4cm] (tanya)
+    {Pertanyaan atasan:\\ apakah pengangguran kabupaten lebih tinggi daripada angka nasional?};
+  \node[kotak=serisawo, below left=1.0cm and -2.45cm of tanya] (nasional)
+    {Angka nasional yang sudah terbit:\\ 4,85\%};
+  \node[kotak=seribata, below right=1.0cm and -2.45cm of tanya] (survei)
+    {Survei kecil kabupaten:\\ 14 dari 200 responden menganggur};
+  \node[kotak=seritoska, below=1.0cm of $(nasional)!0.5!(survei)$, text width=8.4cm] (hasil)
+    {Satu pernyataan peluang:\\ seberapa yakin tingkat pengangguran melebihi angka nasional};
+  \draw[panah] (tanya) -- (nasional);
+  \draw[panah] (tanya) -- (survei);
+  \draw[panah] (nasional) -- (hasil);
+  \draw[panah] (survei) -- (hasil);
+  \node[font=\scriptsize, text=seriabu, anchor=north east] at ($(hasil.south east)+(0,-0.15)$) {Kisah rekaan};
+\end{tikzpicture}
+\end{document}

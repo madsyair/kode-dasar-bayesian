@@ -1,0 +1,50 @@
+% Gambar TikZ bab02_fig-pohon — diekstrak otomatis dari bab02.qmd
+% Kompilasi: pdflatex bab02_fig-pohon.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  akar/.style={circle, draw=seritoska, line width=1pt, minimum size=8mm},
+  cabang/.style={rounded corners=2pt, draw=seritoska, fill=seritoska!8,
+                 minimum width=30mm, minimum height=7mm},
+  ujung/.style={rounded corners=2pt, draw=seriabu, minimum width=21mm,
+                minimum height=6mm},
+  ujungA/.style={ujung, draw=seribata, fill=seribata!10, line width=0.9pt},
+  garis/.style={-{Stealth[length=2mm]}, seriabu}]
+\node[akar] (O) at (0,0) {$\Omega$};
+\node[cabang] (B1) at (3.2, 2.2) {$B_1$: manufaktur, tambang};
+\node[cabang] (B2) at (3.2, 0)   {$B_2$: konstruksi};
+\node[cabang] (B3) at (3.2,-2.2) {$B_3$: lainnya};
+\foreach \i/\y in {1/2.2, 2/0, 3/-2.2} {
+  \node[ujungA] (A\i) at (7.3, \y+0.5) {$A$: berserikat};
+  \node[ujung]  (N\i) at (7.3, \y-0.5) {$A^c$: tidak};
+  \draw[garis] (B\i.east) -- (A\i.west)
+    node[pos=0.55, above=1pt] {$P(A \mid B_\i)$};
+  \draw[garis] (B\i.east) -- (N\i.west);
+}
+\draw[garis] (O) -- (B1.west) node[pos=0.45, above left=0pt] {$P(B_1)$};
+\draw[garis] (O) -- (B2.west) node[pos=0.5, above=1pt] {$P(B_2)$};
+\draw[garis] (O) -- (B3.west) node[pos=0.45, below left=0pt] {$P(B_3)$};
+\end{tikzpicture}
+\end{document}

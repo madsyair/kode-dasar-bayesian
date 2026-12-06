@@ -1,0 +1,45 @@
+% Gambar TikZ bab10_fig-dua-jalur-10 — diekstrak otomatis dari bab10.qmd
+% Kompilasi: pdflatex bab10_fig-dua-jalur-10.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  kotak/.style={rectangle, rounded corners=3pt, draw=#1, line width=1pt,
+                fill=#1!12, minimum width=3.2cm, minimum height=1.3cm,
+                align=center},
+  panah/.style={-{Stealth[length=2.5mm]}, line width=1pt, seritoska}]
+  \node[kotak=seritoska] (post) at (0, 0) {Posterior\\ $p(\theta \mid y)$};
+  \node[kotak=serisawo] (yt) at (6.2, 1.2)
+    {$\tilde{y}$: besaran baru\\ ukuran $m$ bebas};
+  \node[kotak=seribata] (yr) at (6.2, -1.2)
+    {$y^{\text{rep}}$: replikasi\\ rancangan sama dengan $y$};
+  \node[right=0.3cm of yt, align=left, font=\footnotesize, text=seriabu]
+    {tujuan: meramal};
+  \node[right=0.3cm of yr, align=left, font=\footnotesize, text=seriabu]
+    {tujuan: bandingkan\\ $T(y^{\text{rep}})$ dengan $T(y)$};
+  \draw[panah] (post.east) -- ++(1.0, 0) |- node[pos=0.25, left,
+    font=\footnotesize] {(a)} (yt.west);
+  \draw[panah] (post.east) -- ++(1.0, 0) |- node[pos=0.25, left,
+    font=\footnotesize] {(b)} (yr.west);
+\end{tikzpicture}
+\end{document}

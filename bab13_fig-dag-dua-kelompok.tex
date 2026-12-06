@@ -1,0 +1,47 @@
+% Gambar TikZ bab13_fig-dag-dua-kelompok — diekstrak otomatis dari bab13.qmd
+% Kompilasi: pdflatex bab13_fig-dag-dua-kelompok.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \node[latent, draw=seritoska, line width=1.1pt,
+        minimum size=10mm] (t1) {$\theta_1$};
+  \node[latent, right=2.6cm of t1, draw=seritoska, line width=1.1pt,
+        minimum size=10mm] (t2) {$\theta_2$};
+  \node[obs, below=1.0cm of t1, fill=seriabu!25, draw=seriabu,
+        minimum size=10mm] (y1) {$y_1$};
+  \node[obs, below=1.0cm of t2, fill=seriabu!25, draw=seriabu,
+        minimum size=10mm] (y2) {$y_2$};
+  \node[det, above=0.9cm of $(t1)!0.5!(t2)$, draw=serisawo,
+        line width=1.1pt, minimum size=10mm] (d) {$\delta$};
+  \edge {t1} {y1};
+  \edge {t2} {y2};
+  \edge {t1, t2} {d};
+  \node[right=0.3cm of d, font=\footnotesize, text=serisawo]
+    {$\delta = \theta_1 - \theta_2$};
+  \node[left=0.3cm of y1, font=\footnotesize, text=seriabu]
+    {$\mathrm{Bin}(n_1, \theta_1)$};
+  \node[right=0.3cm of y2, font=\footnotesize, text=seriabu]
+    {$\mathrm{Bin}(n_2, \theta_2)$};
+\end{tikzpicture}
+\end{document}

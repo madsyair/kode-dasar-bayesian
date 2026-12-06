@@ -1,0 +1,57 @@
+% Gambar TikZ bab14_fig-superpopulasi-14 — diekstrak otomatis dari bab14.qmd
+% Kompilasi: pdflatex bab14_fig-superpopulasi-14.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  th/.style={circle, draw=seritoska, fill=seritoska!15, minimum size=7mm,
+             inner sep=0pt, font=\footnotesize},
+  yy/.style={rectangle, draw=seriabu, fill=seriabu!15, minimum size=6mm,
+             inner sep=1pt, font=\footnotesize},
+  pan/.style={-{Stealth[length=2mm]}, seriabu, line width=0.7pt}]
+  \draw[serisawo, fill=serisawo!25, line width=1pt]
+    plot[domain=-3.2:3.2, samples=60] (\x * 1.15, {1.9 * exp(-\x * \x / 2)})
+    -- (3.68, 0) -- (-3.68, 0) -- cycle;
+  \draw[seriabu, line width=0.8pt] (-4.2, 0) -- (4.2, 0);
+  \draw[serisawo!70!black, dashed] (0, 0) -- (0, 2.1);
+  \node[above, text=serisawo!50!black] at (0, 2.1) {$\mu$};
+  \draw[<->, serisawo!70!black] (0, 0.9) -- node[above, font=\footnotesize]
+    {$\tau$} (1.15, 0.9);
+  \node[text=black!70!serisawo, font=\footnotesize, anchor=west]
+    at (2.0, 1.7) {populasi $\mathrm{N}(\mu, \tau^2)$};
+  \node[th] (t1) at (-2.6, -1.0) {$\theta_1$};
+  \node[th] (t2) at (-0.9, -1.0) {$\theta_2$};
+  \node[th] (t3) at (0.8, -1.0) {$\theta_3$};
+  \node[th] (t4) at (3.0, -1.0) {$\theta_J$};
+  \node[font=\footnotesize] at (1.9, -1.0) {$\cdots$};
+  \foreach \i in {1,2,3,4} {
+    \draw[pan] (0, -0.05) -- (t\i.north);
+    \node[yy, below=0.8cm of t\i] (y\i) {};
+    \draw[pan] (t\i) -- (y\i);
+  }
+  \node[yy, below=0.8cm of t1] {$y_1$};
+  \node[yy, below=0.8cm of t2] {$y_2$};
+  \node[yy, below=0.8cm of t3] {$y_3$};
+  \node[yy, below=0.8cm of t4] {$y_J$};
+\end{tikzpicture}
+\end{document}

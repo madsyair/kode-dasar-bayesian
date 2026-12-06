@@ -1,0 +1,53 @@
+% Gambar TikZ bab06_fig-tiga-kompromi-06 — diekstrak otomatis dari bab06.qmd
+% Kompilasi: pdflatex bab06_fig-tiga-kompromi-06.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  titik/.style={circle, fill=#1, minimum size=2.6mm, inner sep=0pt},
+  ket/.style={align=center, font=\footnotesize},
+  panah/.style={-{Stealth[length=2.2mm]}, line width=0.9pt}]
+  \draw[seriabu, line width=1pt] (-0.6, 0) -- (9.0, 0);
+  \foreach \x in {0, 3.5, 8} {
+    \draw[seriabu!60, dashed] (\x, 0) -- (\x, 2.75);
+  }
+  \node[titik=serisawo] at (0, 0) {};
+  \node[titik=seritoska] at (3.5, 0) {};
+  \node[titik=seribata] at (8, 0) {};
+  \node[ket, below=0.15cm, text=serisawo] at (0, 0)
+    {$\mu_0$\\ rata-rata prior};
+  \node[ket, below=0.15cm, text=seritoska] at (3.5, 0)
+    {$\mu_1$\\ rata-rata posterior};
+  \node[ket, below=0.15cm, text=seribata] at (8, 0)
+    {$y$\\ estimasi langsung};
+  \draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, seriabu,
+        line width=0.9pt] (0, 2.45) -- (8, 2.45)
+    node[midway, above, ket, text=black] {selisih $y - \mu_0$};
+  \draw[panah, seritoska] (0, 1.55) -- (3.5, 1.55)
+    node[midway, above, ket, text=black]
+    {prior digeser ke data:\\ $(1 - w)(y - \mu_0)$};
+  \draw[panah, seribata] (8, 0.65) -- (3.5, 0.65)
+    node[midway, above, ket, text=black]
+    {data ditarik ke prior: $w\,(y - \mu_0)$};
+\end{tikzpicture}
+\end{document}

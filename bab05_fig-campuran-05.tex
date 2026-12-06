@@ -1,0 +1,40 @@
+% Gambar TikZ bab05_fig-campuran-05 — diekstrak otomatis dari bab05.qmd
+% Kompilasi: pdflatex bab05_fig-campuran-05.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  kotak/.style={draw=#1, fill=#1!12, line width=0.9pt, rounded corners=2pt,
+                align=center, text width=3.6cm, minimum height=1.3cm},
+  panah/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, seriabu}]
+  \node[kotak=seritoska] (satu) {Tahap 1: pilih laju\\ $\theta \sim \mathrm{Gamma}(a, b)$};
+  \node[kotak=seribata, right=1.1cm of satu] (dua) {Tahap 2: bangkitkan cacahan\\ $y \mid \theta \sim \mathrm{Poisson}(x\theta)$};
+  \node[kotak=seriabu, right=1.1cm of dua] (hasil) {Hasil: cacahan $y$ saja\\ binomial negatif};
+  \draw[panah] (satu) -- (dua);
+  \draw[panah] (dua) -- (hasil);
+  \node[font=\scriptsize, text=seriabu, below=0.15cm of hasil, text width=3.6cm, align=center]
+    {$\mathrm{size} = a$, $p = b / (b + x)$};
+  \node[font=\scriptsize, text=seriabu, below=0.15cm of satu, text width=3.6cm, align=center]
+    {laju $\theta$ tidak dicatat};
+\end{tikzpicture}
+\end{document}

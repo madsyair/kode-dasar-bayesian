@@ -1,0 +1,41 @@
+% Gambar TikZ bab04_fig-dag-bb — diekstrak otomatis dari bab04.qmd
+% Kompilasi: pdflatex bab04_fig-dag-bb.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \node[const] (a) {$a$};
+  \node[const, right=1.2cm of a] (b) {$b$};
+  \node[latent, below=0.9cm of $(a)!0.5!(b)$, draw=seritoska,
+        line width=1.1pt, minimum size=10mm] (theta) {$\theta$};
+  \node[obs, below=1.0cm of theta, fill=seriabu!25, draw=seriabu,
+        minimum size=10mm] (y) {$y$};
+  \node[const, left=1.0cm of y] (n) {$n$};
+  \edge {a, b} {theta};
+  \edge {theta, n} {y};
+  \node[right=0.4cm of theta, align=left, font=\footnotesize,
+        text=seritoska] {$\theta \sim \mathrm{Beta}(a, b)$};
+  \node[right=0.4cm of y, align=left, font=\footnotesize,
+        text=seriabu] {$y \mid \theta \sim \mathrm{Binomial}(n, \theta)$};
+\end{tikzpicture}
+\end{document}

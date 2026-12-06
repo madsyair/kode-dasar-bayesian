@@ -1,0 +1,58 @@
+% Gambar TikZ bab01_fig-garis-waktu — diekstrak otomatis dari bab01.qmd
+% Kompilasi: pdflatex bab01_fig-garis-waktu.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,
+  titik/.style={circle, fill=seritoska, inner sep=1.4pt},
+  label/.style={align=center, text width=17mm, inner sep=1pt}]
+  % segmen 1: 1750--1830, skala 0,04 cm per tahun
+  \draw[seriabu, line width=1pt] (0, 0) -- (3.3, 0);
+  \draw[seriabu, line width=1pt] (3.5, 0) -- (12.6, 0);
+  \draw[seriabu] (3.25, -0.12) -- (3.35, 0.12);
+  \draw[seriabu] (3.45, -0.12) -- (3.55, 0.12);
+  % segmen 2: 1930--2020, skala 0,1 cm per tahun mulai x = 3,6
+  \foreach \x in {0, 2, 3.6, 5.6, 7.6, 9.6, 11.6} {
+    \draw[seriabu] (\x, -0.08) -- (\x, 0.08);
+  }
+  \foreach \x/\y/\teks in {
+      0.52/1.0/{1763\\Esai Bayes,\\disunting Price},
+      0.96/-1.25/{1774\\Memoar\\Laplace},
+      2.8/1.0/{1820\\\emph{Théorie\\analytique}},
+      3.9/-1.25/{1933\\Aksioma\\Kolmogorov},
+      5.5/1.0/{1949--1953\\Metropolis,\\Ulam},
+      6.0/-1.25/{1954\\Savage},
+      6.7/1.85/{1961\\Jeffreys,\\edisi ketiga},
+      7.0/-2.15/{1965\\Lindley;\\Good},
+      7.6/1.0/{1970\\Hastings},
+      8.0/-1.25/{1974\\de Finetti},
+      9.0/1.85/{1984\\Geman \&\\Geman},
+      9.6/-1.25/{1990\\Gelfand \&\\Smith},
+      11.9/1.0/{2013\\Gelman dkk.\\memakai Stan}} {
+    \pgfmathsetmacro{\ujung}{\y > 0 ? \y - 0.45 : \y + 0.45}
+    \node[titik] at (\x, 0) {};
+    \draw[seriabu!70] (\x, 0) -- (\x, \ujung);
+    \node[label, text=seritoska] at (\x, \y) {\teks};
+  }
+\end{tikzpicture}
+\end{document}

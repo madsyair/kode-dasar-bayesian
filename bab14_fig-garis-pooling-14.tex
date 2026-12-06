@@ -1,0 +1,44 @@
+% Gambar TikZ bab14_fig-garis-pooling-14 — diekstrak otomatis dari bab14.qmd
+% Kompilasi: pdflatex bab14_fig-garis-pooling-14.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+% Huruf templat Springer (2026-11-11), sama dengan templat SNmono:
+% newtxtext + newtxmath[varvw] (pdfLaTeX, Type 1; padanan TeX Gyre Termes).
+% >>> huruf: springer (setara _bersama/huruf.py)
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{tgcursor}
+% <<< huruf
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,bayesnet}
+\definecolor{seritoska}{HTML}{0F3D3E}
+\definecolor{serisawo}{HTML}{F2A541}
+\definecolor{seribata}{HTML}{E4572E}
+\definecolor{seriabu}{HTML}{6B7280}
+\definecolor{serinila}{HTML}{1B1B4B}
+\definecolor{serilangit}{HTML}{4CC9F0}
+\definecolor{serimagenta}{HTML}{F72585}
+% Palet Buku 3
+\definecolor{serihutan}{HTML}{1E3B2F}
+\definecolor{seriemas}{HTML}{FFC857}
+\definecolor{serimint}{HTML}{7FD1AE}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  titik/.style={circle, minimum size=4mm, inner sep=0pt, line width=0.8pt},
+  teks/.style={align=center, font=\footnotesize, text width=3.4cm}]
+  \draw[seriabu, line width=1.2pt, -{Stealth[length=2.5mm]}]
+    (-0.3, 0) -- (10.3, 0);
+  \node[titik, draw=seribata, fill=seribata!30] (c) at (0.6, 0) {};
+  \node[titik, draw=seritoska, fill=seritoska!30] (p) at (5.0, 0) {};
+  \node[titik, draw=serisawo, fill=serisawo!40] (n) at (9.4, 0) {};
+  \node[above=2mm of c] {$\lambda_j = 0$};
+  \node[above=2mm of p] {$0 < \lambda_j < 1$};
+  \node[above=2mm of n] {$\lambda_j = 1$};
+  \node[teks, below=3mm of c, text=seribata] {\textbf{\emph{Complete pooling}}\\
+    semua kelompok\\ memakai $\bar{y}_{..}$};
+  \node[teks, below=3mm of p, text=seritoska] {\textbf{\emph{Partial pooling}}\\
+    campuran $\bar{y}_{.j}$ dan $\bar{y}_{..}$, bobotnya ditaksir dari data};
+  \node[teks, below=3mm of n, text=black!70!serisawo]
+    {\textbf{\emph{No pooling}}\\ kelompok $j$ memakai $\bar{y}_{.j}$ saja};
+\end{tikzpicture}
+\end{document}
