@@ -372,8 +372,8 @@ rbind(c = lebar_c, bf01 = bf_c,
 
 ## -----------------------------------------------------------------------------
 #| label: batas-rope
-ak_kab <- 120000     # angkatan kerja kabupaten (rekaan)
-per_paket <- 600     # satu paket program per 600 penganggur (rekaan)
+ak_kab <- 120000     # angkatan kerja kabupaten
+per_paket <- 600     # satu paket program per 600 penganggur
 w_rope <- per_paket / ak_kab
 stopifnot(abs(w_rope - 0.005) < 1e-12)
 
@@ -426,7 +426,7 @@ arrow::write_parquet(
 
 ## -----------------------------------------------------------------------------
 #| label: tbl-rope
-#| tbl-cap: "Aturan keputusan HPD+ROPE untuk TPT kabupaten pada tiga survei rekaan"
+#| tbl-cap: "Aturan keputusan HPD+ROPE untuk TPT kabupaten pada tiga survei"
 knitr::kable(
   data.frame(angka(hasil_rope$n, 0), angka(hasil_rope$y, 0),
              paste0(angka(100 * hasil_rope$bawah, 1), "–",
@@ -441,7 +441,7 @@ knitr::kable(
 #| label: cap-rope
 #| include: false
 knitr::opts_chunk$set(fig.cap = paste0(
-  "Posterior TPT kabupaten pada tiga survei rekaan: ",
+  "Posterior TPT kabupaten pada tiga survei: ",
   paste0("(", letters[1:3], ") n = ", angka(survei$n, 0),
          collapse = ", ")))
 

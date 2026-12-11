@@ -45,7 +45,7 @@ set.seed(2026)
 ## -----------------------------------------------------------------------------
 #| label: data-fig-banyak
 #| include: false
-# satuan baku, rekaan
+# satuan baku
 mu0_b <- 0; tau0_b <- 1; sigma_b <- 1; ybar_b <- 1
 n_b <- c(1, 5, 25)
 grid_b <- seq(-3, 3.5, length.out = 400)

@@ -34,7 +34,6 @@ set.seed(2026)
 ##   \draw[panah] (tanya) -- (survei);
 ##   \draw[panah] (nasional) -- (hasil);
 ##   \draw[panah] (survei) -- (hasil);
-##   \node[font=\scriptsize, text=seriabu, anchor=north east] at ($(hasil.south east)+(0,-0.15)$) {Kisah rekaan};
 ## \end{tikzpicture}
 
 ## -----------------------------------------------------------------------------

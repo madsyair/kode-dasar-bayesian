@@ -205,7 +205,7 @@ stopifnot(abs(marg[[2]] - 1 / (n_ini + 1)) < 1e-12,
 #| label: konflik-prior
 #| include: false
 # survei tahun ini: 14 dari 200 (tanpa konflik) dan 30 dari 200
-# sesudah pabrik tutup (ilustratif); prior survei tahun lalu
+# sesudah pabrik tutup; prior survei tahun lalu
 y_kf <- c(biasa = y_ini, konflik = 30)
 p_kf <- y_kf[["konflik"]] / n_ini
 batas_ekor <- 0.001
@@ -303,18 +303,18 @@ stopifnot(ki_kf[1] > m_lalu, ki_kf[2] < p_kf,
 
 
 ## -----------------------------------------------------------------------------
-#| label: resep-prediktif-prior
+#| label: prosedur-prediktif-prior
 #| include: false
-# resep dua langkah untuk distribusi prediktif prior; status RNG
+# prosedur dua langkah untuk distribusi prediktif prior; status RNG
 # dikembalikan agar simulasi lain di bab ini tidak berubah
 rng_lama <- .Random.seed
 set.seed(808)
-n_resep <- 10000
-theta_resep <- rbeta(n_resep, prior_lalu[1], prior_lalu[2])
-y_resep <- rbinom(n_resep, n_ini, theta_resep)
-rentang_resep <- quantile(y_resep, c(0.025, 0.975), type = 1)
+n_dualangkah <- 10000
+theta_dualangkah <- rbeta(n_dualangkah, prior_lalu[1], prior_lalu[2])
+y_dualangkah <- rbinom(n_dualangkah, n_ini, theta_dualangkah)
+rentang_dualangkah <- quantile(y_dualangkah, c(0.025, 0.975), type = 1)
 assign(".Random.seed", rng_lama, envir = globalenv())
-stopifnot(all(abs(rentang_resep - rentang_pp) <= 1))
+stopifnot(all(abs(rentang_dualangkah - rentang_pp) <= 1))
 
 
 ## -----------------------------------------------------------------------------

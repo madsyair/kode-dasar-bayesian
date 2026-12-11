@@ -132,9 +132,9 @@ stopifnot(abs(p_g_bila_a - 5 / 9) < 1e-12)
 
 ## -----------------------------------------------------------------------------
 #| label: tbl-simpson
-#| tbl-cap: "Angkatan kerja dan penganggur di dua provinsi rekaan"
+#| tbl-cap: "Angkatan kerja dan penganggur di dua provinsi"
 #| echo: false
-# paradoks Simpson: dua provinsi rekaan menurut wilayah
+# paradoks Simpson: dua provinsi menurut wilayah
 simpson <- data.frame(
   provinsi = rep(c("A", "B"), each = 2),
   wilayah = rep(c("perkotaan", "perdesaan"), 2),

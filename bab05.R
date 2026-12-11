@@ -37,7 +37,6 @@ set.seed(2026)
 ##   \draw[-{Stealth[length=2.2mm]}, line width=0.9pt, seriabu]
 ##     ([xshift=-0.5cm]atas.north west) -- ([xshift=-0.5cm]bawah.south west)
 ##     node[midway, left, rotate=90, anchor=south, font=\scriptsize] {laju mentah menurun};
-##   \node[font=\scriptsize, text=seriabu, anchor=north west] at ($(bawah.south west)+(0,-0.15)$) {Cerita rekaan};
 ## \end{tikzpicture}
 
 ## -----------------------------------------------------------------------------
